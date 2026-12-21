@@ -40,7 +40,10 @@ Own feature: number of backup copies, plus a warning when less than 10% of stora
 - **Stay local:** original device records and student-sensitive data (full control, works offline).
 - **Go to the cloud:** a backup copy of the records, e.g. cloud storage such as Google Drive (**SaaS**) or object storage (**IaaS**).
 - **Run in a VM:** a Linux virtual machine (**IaaS**) to try Linux tools safely without touching lab computers. A hosted help desk page on GitHub Pages would be **PaaS/SaaS**-style hosting.
-- **Sharing test:** shared one fictional file as view-only, then removed access. *[Add screenshot]*
+- **Sharing test:** shared one fictional file as view-only, then removed access.
+![View-only share](Screenshots/share_view_only.png)
+
+![Access removed](Screenshots/share_removed.png)
 
 | Risk | Way to reduce it |
 |---|---|
@@ -49,4 +52,9 @@ Own feature: number of backup copies, plus a warning when less than 10% of stora
 | Internet outage or cloud service downtime | Keep the local copy and a documented restore procedure |
 
 ## 6. One problem, solution and improvement
-*[Write this in your own words - e.g. a real problem you hit while running the server or using Git.]* Possible improvement: save reports from the web page into the database.
+
+**Problem:** When I tried to start the web server with `python -m http.server 8000`, PowerShell said "Python was not found" and pointed to the Microsoft Store. Python was not installed in a way that the terminal could find. Later, I also got a 304 status instead of a 200 for the page in the Network panel, because the browser reused its saved copy.
+
+**How I solved it:** I installed Python from python.org using the standalone installer and checked it with `py --version`. After that, `python -m http.server 8000` worked, but only after I fixed a typing mistake (a full stop after 8000) and ran it from inside the helpdesk folder. For the 304, I ticked "Disable cache" in the Network tab and refreshed, which gave a fresh 200.
+
+**What I would improve:** I would check the tools (Python, Git) before starting the lab and add a "How to run" section to the README with the exact commands. I would also make the help desk page save problem reports into the database instead of only showing instructions.
